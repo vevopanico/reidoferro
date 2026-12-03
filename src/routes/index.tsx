@@ -22,6 +22,7 @@ import enrolar2 from "@/assets/obra-porta-enrolar-2.webp.asset.json";
 import enrolar3 from "@/assets/obra-porta-enrolar-3.webp.asset.json";
 import enrolar4 from "@/assets/obra-porta-enrolar-4.webp.asset.json";
 
+const SITE = "https://reidoferro.lovable.app";
 const TITLE = "Rei do Ferro | Serralheria em Sinop - MT";
 const DESCRIPTION =
   "Rei do Ferro: fabricação e instalação de portões, portas de enrolar, estruturas metálicas e serviços de serralheria em Sinop e região.";
@@ -39,7 +40,45 @@ export const Route = createFileRoute("/")({
           "Fabricação e instalação de portões, portas de enrolar e estruturas metálicas em Sinop e região.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: SITE },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:image", content: `${SITE}${correr4.url}` },
+      { name: "twitter:image", content: `${SITE}${correr4.url}` },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "keywords",
+        content:
+          "serralheria em Sinop, portão de correr Sinop, portão basculante Sinop, porta de enrolar Sinop, estruturas metálicas Sinop, serralheria MT",
+      },
+    ],
+    links: [{ rel: "canonical", href: SITE + "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "HomeAndConstructionBusiness",
+          name: "Rei do Ferro",
+          description: DESCRIPTION,
+          url: SITE + "/",
+          image: `${SITE}${correr4.url}`,
+          logo: `${SITE}${logo.url}`,
+          telephone: "+55 66 98406-6283",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Rua dos Manacás, 2743B - Setor Industrial Sul",
+            addressLocality: "Sinop",
+            addressRegion: "MT",
+            postalCode: "78557-452",
+            addressCountry: "BR",
+          },
+          areaServed: "Sinop e região - MT",
+          sameAs: [
+            "https://www.instagram.com/reidoferrosinop/",
+            "https://www.facebook.com/reidoferrosinop/",
+          ],
+        }),
+      },
     ],
   }),
   component: Index,
