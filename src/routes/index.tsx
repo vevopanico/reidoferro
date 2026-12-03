@@ -97,20 +97,6 @@ function Index() {
     );
     document.querySelectorAll(".r,.m,.rt,.pr").forEach((el) => io.observe(el));
 
-    // Form: return to this page after sending, and show thank-you message
-    const form = document.getElementById("f") as HTMLFormElement | null;
-    const next = form?.querySelector<HTMLInputElement>('input[name="_next"]');
-    if (next) {
-      next.value = `${window.location.origin}${window.location.pathname}?orcamento=enviado#contato`;
-    }
-    if (new URLSearchParams(window.location.search).get("orcamento") === "enviado") {
-      const status = document.getElementById("email-status");
-      if (status) {
-        status.textContent =
-          "Obrigado! Seu pedido foi encaminhado. Entraremos em contato em breve.";
-      }
-      form?.reset();
-    }
 
     // Custom cursor
     const cu = document.getElementById("cu");
@@ -536,79 +522,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="contato" className="ct">
-        <div className="w g2">
-          <div>
-            <span className="k">Contato</span>
-            <Lines lines={["Vamos falar", "sobre seu", "projeto?"]} />
-            <div className="ci">
-              <div>
-                <b>WHATSAPP</b>
-                <a className="wl" href={wa()} {...ext}>
-                  (66) 98406-6283
-                </a>
-              </div>
-              <div>
-                <b>ENDEREÇO</b>
-                Rua dos Manacás, 2743B
-                <br />
-                Setor Industrial Sul · Sinop - MT
-              </div>
-              <div>
-                <b>ATENDIMENTO</b>
-                Sinop e região
-              </div>
-            </div>
-          </div>
-
-          <form id="f" action="https://formsubmit.co/reidoferro.mkt@gmail.com" method="POST">
-            <input type="hidden" name="_subject" value="Novo pedido de orçamento - Rei do Ferro" />
-            <input type="hidden" name="_template" value="table" />
-            <input
-              type="hidden"
-              name="_next"
-              defaultValue="https://serralheriareidoferro.com.br/?orcamento=enviado#contato"
-            />
-            <input
-              type="text"
-              name="_honey"
-              style={{ display: "none" }}
-              tabIndex={-1}
-              autoComplete="off"
-            />
-            <input type="text" name="Nome" placeholder="NOME" autoComplete="name" required />
-            <input
-              type="tel"
-              name="WhatsApp"
-              placeholder="WHATSAPP"
-              autoComplete="tel"
-              inputMode="tel"
-              required
-            />
-            <select name="Serviço" required defaultValue="">
-              <option value="" disabled>
-                SELECIONE O SERVIÇO
-              </option>
-              <option>Portão de correr</option>
-              <option>Portão basculante</option>
-              <option>Basculante com social embutido</option>
-              <option>Porta de enrolar manual</option>
-              <option>Porta de enrolar automática</option>
-              <option>Estrutura metálica</option>
-              <option>Serralheria em geral</option>
-              <option>Outro</option>
-            </select>
-            <input type="text" name="Cidade" placeholder="CIDADE" autoComplete="address-level2" />
-            <textarea name="Mensagem" rows={4} placeholder="MENSAGEM" />
-            <button className="btn" type="submit">
-              Solicitar orçamento <span>→</span>
-            </button>
-            <p id="email-status" role="status" aria-live="polite" />
-          </form>
-        </div>
-      </section>
-
-      <footer>
+      <footer id="contato">
         <div className="w">
           <div>
             <div>
