@@ -164,7 +164,6 @@ function Depoimentos() {
   return (
     <section id="depoimentos" className="dq">
       <div className="w">
-        <span className="k">Depoimentos selecionados do Google</span>
         <Lines lines={["Quem confia", "no Rei do Ferro."]} />
         <div
           className="pg"
