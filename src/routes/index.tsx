@@ -182,6 +182,7 @@ function Index() {
             <a href="#servicos">SERVIÇOS</a>
             <a href="#projetos">PROJETOS</a>
             <a href="#diferenciais">DIFERENCIAIS</a>
+            <a href="#depoimentos">AVALIAÇÕES</a>
             <a href="#contato">CONTATO</a>
           </nav>
           <a href="#contato" className="btn">
@@ -211,6 +212,7 @@ function Index() {
           ["#portas-de-enrolar", "Portas de enrolar"],
           ["#estruturas-metalicas", "Estruturas metálicas"],
           ["#serralheria-em-geral", "Serralheria"],
+          ["#depoimentos", "Avaliações"],
           ["#contato", "Contato"],
         ].map(([href, label]) => (
           <a key={href} href={href} onClick={closeMenu}>
