@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import img2 from "@/assets/rei-do-ferro-2.webp.asset.json";
 import img3 from "@/assets/rei-do-ferro-3.webp.asset.json";
@@ -107,6 +107,115 @@ function QuoteBtn({ msg }: { msg: string }) {
     <a className="btn wl" href={wa(msg)} {...ext}>
       Solicitar orçamento <span>→</span>
     </a>
+  );
+}
+
+const REVIEWS = [
+  {
+    author: "Rodrigo da Silva Coelho",
+    profile: "https://www.google.com/maps/contrib/112537562081289364423/reviews",
+    date: "2026-06-05",
+    label: "05/06/2026",
+    text: "Excelente atendimento e serviço de qualidade. A Serralheria Rei do Ferro Sinop demonstrou profissionalismo, capricho e responsabilidade no trabalho realizado. O acabamento ficou muito bom, com atenção aos detalhes e cumprimento do que foi combinado.\n\nRecomendo para quem procura uma serralheria séria, com bom atendimento e compromisso em entregar um serviço bem feito.",
+  },
+  {
+    author: "Gislaine Menezes xavier",
+    profile: "https://www.google.com/maps/contrib/104566648497783568628/reviews",
+    date: "2026-08-14",
+    label: "14/08/2026",
+    text: "Gostei do atendimento, tiram as dúvidas dão suporte são super flexíveis, a qualidade e o preço são os melhores da região.",
+  },
+  {
+    author: "Adriana Angela",
+    profile: "https://www.google.com/maps/contrib/102658752839880227219/reviews",
+    date: "2026-06-08",
+    label: "08/06/2026",
+    text: "Entregaram no prazo .\nAmei , super satisfeita, maravilhoso meu portão .",
+  },
+];
+
+function Depoimentos() {
+  const n = REVIEWS.length;
+  const [i, setI] = useState(0);
+  const [mobile, setMobile] = useState(false);
+  const [tick, setTick] = useState(0);
+  const touchX = useRef(0);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width:860px)");
+    const on = () => setMobile(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
+  useEffect(() => {
+    if (!mobile || n < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setI((v) => (v + 1) % n), 6000);
+    return () => clearInterval(t);
+  }, [mobile, n, tick]);
+
+  const go = (v: number) => {
+    setI(((v % n) + n) % n);
+    setTick((t) => t + 1);
+  };
+
+  return (
+    <section id="depoimentos" className="dq">
+      <div className="w">
+        <span className="k">Depoimentos selecionados do Google</span>
+        <Lines lines={["Quem confia", "no Rei do Ferro."]} />
+        <div
+          className="pg"
+          style={{ "--dq": mobile ? i : 0 } as CSSProperties}
+          onTouchStart={(e) => {
+            touchX.current = e.touches[0]?.clientX ?? 0;
+          }}
+          onTouchEnd={(e) => {
+            const dx = (e.changedTouches[0]?.clientX ?? 0) - touchX.current;
+            if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+          }}
+        >
+          {REVIEWS.map((review, idx) => (
+            <figure key={review.author} inert={mobile && idx !== i}>
+              <blockquote>{review.text}</blockquote>
+              <figcaption>
+                <a href={review.profile} {...ext}>
+                  {review.author}
+                </a>
+                <span>
+                  Google · <time dateTime={review.date}>{review.label}</time>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        {mobile && (
+          <div className="dd">
+            {REVIEWS.map((r, idx) => (
+              <button
+                key={r.author}
+                type="button"
+                aria-label={`Ver avaliação de ${r.author}`}
+                aria-current={idx === i}
+                className={idx === i ? "on" : undefined}
+                onClick={() => go(idx)}
+              />
+            ))}
+          </div>
+        )}
+        <div className="bt">
+          <a
+            className="btn o"
+            href="https://maps.google.com/?cid=4804078686727773041"
+            {...ext}
+          >
+            Ver todas as avaliações no Google <span>→</span>
+          </a>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -518,50 +627,7 @@ function Index() {
         </div>
       </section>
 
-      <section id="depoimentos" className="dq">
-        <div className="w">
-          <span className="k">Depoimentos selecionados do Google</span>
-          <Lines lines={["Quem confia", "no Rei do Ferro."]} />
-          <div className="pg">
-            {[
-              {
-                author: "Rodrigo da Silva Coelho",
-                profile: "https://www.google.com/maps/contrib/112537562081289364423/reviews",
-                date: "2026-06-05",
-                label: "05/06/2026",
-                text: "Excelente atendimento e serviço de qualidade. A Serralheria Rei do Ferro Sinop demonstrou profissionalismo, capricho e responsabilidade no trabalho realizado. O acabamento ficou muito bom, com atenção aos detalhes e cumprimento do que foi combinado.\n\nRecomendo para quem procura uma serralheria séria, com bom atendimento e compromisso em entregar um serviço bem feito.",
-              },
-              {
-                author: "Gislaine Menezes xavier",
-                profile: "https://www.google.com/maps/contrib/104566648497783568628/reviews",
-                date: "2026-08-14",
-                label: "14/08/2026",
-                text: "Gostei do atendimento, tiram as dúvidas dão suporte são super flexíveis, a qualidade e o preço são os melhores da região.",
-              },
-              {
-                author: "Adriana Angela",
-                profile: "https://www.google.com/maps/contrib/102658752839880227219/reviews",
-                date: "2026-06-08",
-                label: "08/06/2026",
-                text: "Entregaram no prazo .\nAmei , super satisfeita, maravilhoso meu portão .",
-              },
-            ].map((review) => (
-              <figure key={review.author}>
-                <blockquote>{review.text}</blockquote>
-                <figcaption>
-                  <a href={review.profile} {...ext}>{review.author}</a>
-                  <span>Google · <time dateTime={review.date}>{review.label}</time></span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <div className="bt">
-            <a className="btn o" href="https://maps.google.com/?cid=4804078686727773041" {...ext}>
-              Ver todas as avaliações no Google <span>→</span>
-            </a>
-          </div>
-        </div>
-      </section>
+      <Depoimentos />
 
       <section className="ca">
         <div className="w g2">
