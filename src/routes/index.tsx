@@ -1,26 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-import img2 from "@/assets/rei-do-ferro-2.webp.asset.json";
-import img3 from "@/assets/rei-do-ferro-3.webp.asset.json";
-import img4 from "@/assets/rei-do-ferro-4.webp.asset.json";
-import img5 from "@/assets/rei-do-ferro-5.webp.asset.json";
-import img1 from "@/assets/rei-do-ferro-1.webp.asset.json";
-import logo from "@/assets/rei-do-ferro-logo.png.asset.json";
-import correr3 from "@/assets/obra-portao-correr-3.webp.asset.json";
-import correr4 from "@/assets/obra-portao-correr-4.webp.asset.json";
-import correr5 from "@/assets/obra-portao-correr-5.webp.asset.json";
-import correr6 from "@/assets/obra-portao-correr-6.webp.asset.json";
-import correr1 from "@/assets/obra-portao-correr-1.webp.asset.json";
-import correr2 from "@/assets/obra-portao-correr-2.webp.asset.json";
-import basc1 from "@/assets/obra-basculante-1.webp.asset.json";
-import basc2 from "@/assets/obra-basculante-2.webp.asset.json";
-import basc3 from "@/assets/obra-basculante-3.webp.asset.json";
-import bascSocial from "@/assets/obra-basculante-social.webp.asset.json";
-import enrolar1 from "@/assets/obra-porta-enrolar-1.webp.asset.json";
-import enrolar2 from "@/assets/obra-porta-enrolar-2.webp.asset.json";
-import enrolar3 from "@/assets/obra-porta-enrolar-3.webp.asset.json";
-import enrolar4 from "@/assets/obra-porta-enrolar-4.webp.asset.json";
+import img2 from "@/assets/rei-do-ferro-2.webp";
+import img3 from "@/assets/rei-do-ferro-3.webp";
+import img4 from "@/assets/rei-do-ferro-4.webp";
+import img5 from "@/assets/rei-do-ferro-5.webp";
+import img1 from "@/assets/rei-do-ferro-1.webp";
+import logo from "@/assets/rei-do-ferro-logo.png";
+import correr3 from "@/assets/obra-portao-correr-3.webp";
+import correr4 from "@/assets/obra-portao-correr-4.webp";
+import correr5 from "@/assets/obra-portao-correr-5.webp";
+import correr6 from "@/assets/obra-portao-correr-6.webp";
+import correr1 from "@/assets/obra-portao-correr-1.webp";
+import correr2 from "@/assets/obra-portao-correr-2.webp";
+import basc1 from "@/assets/obra-basculante-1.webp";
+import basc2 from "@/assets/obra-basculante-2.webp";
+import basc3 from "@/assets/obra-basculante-3.webp";
+import bascSocial from "@/assets/obra-basculante-social.webp";
+import enrolar1 from "@/assets/obra-porta-enrolar-1.webp";
+import enrolar2 from "@/assets/obra-porta-enrolar-2.webp";
+import enrolar3 from "@/assets/obra-porta-enrolar-3.webp";
+import enrolar4 from "@/assets/obra-porta-enrolar-4.webp";
 
 const SITE = "https://reidoferro.lovable.app";
 const TITLE = "Rei do Ferro | Serralheria em Sinop - MT";
@@ -42,8 +42,8 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE },
       { property: "og:locale", content: "pt_BR" },
-      { property: "og:image", content: `${SITE}${correr4.url}` },
-      { name: "twitter:image", content: `${SITE}${correr4.url}` },
+      { property: "og:image", content: `${SITE}/assets/og-image.webp` },
+      { name: "twitter:image", content: `${SITE}/assets/og-image.webp` },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "keywords",
@@ -61,8 +61,8 @@ export const Route = createFileRoute("/")({
           name: "Rei do Ferro",
           description: DESCRIPTION,
           url: SITE + "/",
-          image: `${SITE}${correr4.url}`,
-          logo: `${SITE}${logo.url}`,
+          image: `${SITE}/assets/og-image.webp`,
+          logo: `${SITE}/assets/logo.png`,
           telephone: "+55 66 98406-6283",
           address: {
             "@type": "PostalAddress",
@@ -282,7 +282,7 @@ function Index() {
       <header id="h" className={scrolled ? "on" : undefined}>
         <div className="w">
           <a href="#inicio" className="logo">
-            <img src={logo.url} alt="Rei do Ferro" style={{ height: 60, width: "auto" }} />
+            <img src={logo} alt="Rei do Ferro" style={{ height: 60, width: "auto" }} />
           </a>
           <nav>
             <a href="#inicio">INÍCIO</a>
@@ -330,7 +330,7 @@ function Index() {
       </div>
 
       <section className="hero" id="inicio">
-        <img src={img4.url} alt="Portão de ferro e madeira, serralheria em Sinop" />
+        <img src={img4} alt="Portão de ferro e madeira, serralheria em Sinop" />
         <div className="w">
           <span className="k a" style={d(".3s")}>
             SERRALHERIA • SINOP E REGIÃO
@@ -386,7 +386,7 @@ function Index() {
             </p>
           </div>
           <div className="m ab">
-            <img src={correr2.url} loading="lazy" alt="Portão de correr com recorte decorativo" />
+            <img src={correr2} loading="lazy" alt="Portão de correr com recorte decorativo" />
           </div>
         </div>
       </section>
@@ -402,7 +402,7 @@ function Index() {
           </div>
           <div className="sg">
             <a href="#portoes" className="cd r">
-              <img src={correr6.url} loading="lazy" alt="Portão de correr preto" />
+              <img src={correr6} loading="lazy" alt="Portão de correr preto" />
               <div>
                 <em>01</em>
                 <h3>Portões</h3>
@@ -412,7 +412,7 @@ function Index() {
               </div>
             </a>
             <a href="#portas-de-enrolar" className="cd r" style={d(".1s")}>
-              <img src={enrolar4.url} loading="lazy" alt="Porta de enrolar em galpão comercial" />
+              <img src={enrolar4} loading="lazy" alt="Porta de enrolar em galpão comercial" />
               <div>
                 <em>02</em>
                 <h3>Portas de enrolar</h3>
@@ -422,7 +422,7 @@ function Index() {
               </div>
             </a>
             <a href="#estruturas-metalicas" className="cd r" style={d(".2s")}>
-              <img src={correr5.url} loading="lazy" alt="Portão e gradil metálico" />
+              <img src={correr5} loading="lazy" alt="Portão e gradil metálico" />
               <div>
                 <em>03</em>
                 <h3>Estruturas metálicas</h3>
@@ -431,7 +431,7 @@ function Index() {
               </div>
             </a>
             <a href="#serralheria-em-geral" className="cd r" style={d(".3s")}>
-              <img src={img5.url} loading="lazy" alt="Fachada com brises metálicos" />
+              <img src={img5} loading="lazy" alt="Fachada com brises metálicos" />
               <div>
                 <em>04</em>
                 <h3>Serralheria em geral</h3>
@@ -454,7 +454,7 @@ function Index() {
           <div className="gr">
             <div className="gp">
               <div className="m">
-                <img src={correr1.url} loading="lazy" alt="Portão de correr" />
+                <img src={correr1} loading="lazy" alt="Portão de correr" />
               </div>
               <h3 className="r">Portão de correr</h3>
               <p className="r">Praticidade no dia a dia, feito sob medida para o seu espaço.</p>
@@ -462,7 +462,7 @@ function Index() {
             </div>
             <div className="gp">
               <div className="m">
-                <img src={basc1.url} loading="lazy" alt="Portão basculante" />
+                <img src={basc1} loading="lazy" alt="Portão basculante" />
               </div>
               <h3 className="r">Portão basculante</h3>
               <p className="r">Segurança e acabamento para garagens residenciais e comerciais.</p>
@@ -470,7 +470,7 @@ function Index() {
             </div>
             <div className="gp">
               <div className="m">
-                <img src={bascSocial.url} loading="lazy" alt="Basculante com social embutido" />
+                <img src={bascSocial} loading="lazy" alt="Basculante com social embutido" />
               </div>
               <h3 className="r">Basculante com social embutido</h3>
               <p className="r">Portão da garagem e acesso social integrados em um só projeto.</p>
@@ -491,7 +491,7 @@ function Index() {
           <div className="gr g2c">
             <div className="gp">
               <div className="m">
-                <img src={enrolar2.url} loading="lazy" alt="Porta de enrolar manual" />
+                <img src={enrolar2} loading="lazy" alt="Porta de enrolar manual" />
               </div>
               <h3 className="r">Porta de enrolar manual</h3>
               <p className="r">Simples, resistente e econômica.</p>
@@ -499,7 +499,7 @@ function Index() {
             </div>
             <div className="gp">
               <div className="m">
-                <img src={enrolar1.url} loading="lazy" alt="Porta de enrolar automática" />
+                <img src={enrolar1} loading="lazy" alt="Porta de enrolar automática" />
               </div>
               <h3 className="r">Porta de enrolar automática</h3>
               <p className="r">Com motor, acionada por controle remoto.</p>
@@ -529,7 +529,7 @@ function Index() {
             <QuoteBtn msg="Olá! Gostaria de um orçamento de estrutura metálica." />
           </div>
           <div className="m ab">
-            <img src={img3.url} loading="lazy" alt="Gradil ornamental em ferro" />
+            <img src={img3} loading="lazy" alt="Gradil ornamental em ferro" />
           </div>
         </div>
       </section>
@@ -554,7 +554,7 @@ function Index() {
             <QuoteBtn msg="Olá! Gostaria de um orçamento de serralheria." />
           </div>
           <div className="m ab">
-            <img src={img2.url} loading="lazy" alt="Guarda-corpo em ferro" />
+            <img src={img2} loading="lazy" alt="Guarda-corpo em ferro" />
           </div>
         </div>
       </section>
@@ -566,11 +566,11 @@ function Index() {
           <p className="s r">Conheça alguns dos trabalhos realizados pelo Rei do Ferro.</p>
           <div className="pg">
             {[
-              { src: correr3.url, alt: "Portão de correr preto em chapa", cat: "PORTÕES", t: "Portão de correr", dl: "0s" },
-              { src: basc2.url, alt: "Portão basculante preto", cat: "PORTÕES", t: "Basculante", dl: ".1s" },
-              { src: enrolar3.url, alt: "Porta de enrolar em loja", cat: "PORTAS DE ENROLAR", t: "Porta de enrolar comercial", dl: ".2s" },
-              { src: basc3.url, alt: "Portão com social", cat: "PORTÕES", t: "Portão com social", dl: ".1s" },
-              { src: img1.url, alt: "Portão basculante com social", cat: "PORTÕES", t: "Basculante com social", dl: ".2s" },
+              { src: correr3, alt: "Portão de correr preto em chapa", cat: "PORTÕES", t: "Portão de correr", dl: "0s" },
+              { src: basc2, alt: "Portão basculante preto", cat: "PORTÕES", t: "Basculante", dl: ".1s" },
+              { src: enrolar3, alt: "Porta de enrolar em loja", cat: "PORTAS DE ENROLAR", t: "Porta de enrolar comercial", dl: ".2s" },
+              { src: basc3, alt: "Portão com social", cat: "PORTÕES", t: "Portão com social", dl: ".1s" },
+              { src: img1, alt: "Portão basculante com social", cat: "PORTÕES", t: "Basculante com social", dl: ".2s" },
             ].map((p) => (
               <div className="pt r" style={d(p.dl)} key={p.src}>
                 <img src={p.src} loading="lazy" alt={p.alt} />
@@ -656,7 +656,7 @@ function Index() {
       </section>
 
       <section className="cta">
-        <img src={correr4.url} loading="lazy" alt="Portão de correr e social em residência" />
+        <img src={correr4} loading="lazy" alt="Portão de correr e social em residência" />
         <div className="w">
           <Lines lines={["Seu projeto", "começa aqui."]} />
           <p className="s r" style={{ margin: "24px auto" }}>
@@ -678,7 +678,7 @@ function Index() {
           <div>
             <div>
               <a href="#inicio" className="logo">
-                <img src={logo.url} alt="Rei do Ferro" style={{ height: 96, width: "auto" }} />
+                <img src={logo} alt="Rei do Ferro" style={{ height: 96, width: "auto" }} />
               </a>
               <p style={{ maxWidth: 320, marginTop: 14 }}>
                 Soluções em serralheria, portões, portas de enrolar e estruturas metálicas para

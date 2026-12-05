@@ -11,4 +11,4 @@
 
 ## Project rules
 - The home page is a faithful copy of the original Rei do Ferro site; its styles live verbatim in `src/site.css` (short original class names like `.w`, `.r`, `.gp`). Keep edits in that file and the existing class names so the page stays identical to the original.
-- Site photos and logo are Lovable Assets pointers in `src/assets/*.asset.json`; the favicon is a real file in `public/`. Why: no dependency on the old host.
+- Site photos and logo are real files in `src/assets/` imported directly; share image and JSON-LD logo are copies in `public/assets/` for stable absolute URLs; never use Lovable Assets/CDN URLs. Why: owner wants all images inside the project.
