@@ -5,7 +5,6 @@ import img2 from "@/assets/rei-do-ferro-2.webp";
 import img3 from "@/assets/rei-do-ferro-3.webp";
 import img4 from "@/assets/rei-do-ferro-4.webp";
 import img5 from "@/assets/rei-do-ferro-5.webp";
-import img1 from "@/assets/rei-do-ferro-1.webp";
 import logo from "@/assets/rei-do-ferro-logo.png";
 import correr3 from "@/assets/obra-portao-correr-3.webp";
 import correr4 from "@/assets/obra-portao-correr-4.webp";
@@ -22,7 +21,7 @@ import enrolar2 from "@/assets/obra-porta-enrolar-2.webp";
 import enrolar3 from "@/assets/obra-porta-enrolar-3.webp";
 import enrolar4 from "@/assets/obra-porta-enrolar-4.webp";
 
-const SITE = "https://reidoferro.lovable.app";
+const SITE = "https://serralheriareidoferro.com.br";
 const TITLE = "Rei do Ferro | Serralheria em Sinop - MT";
 const DESCRIPTION =
   "Rei do Ferro: fabricação e instalação de portões, portas de enrolar, estruturas metálicas e serviços de serralheria em Sinop e região.";
@@ -40,10 +39,13 @@ export const Route = createFileRoute("/")({
           "Fabricação e instalação de portões, portas de enrolar e estruturas metálicas em Sinop e região.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: SITE },
+      { property: "og:url", content: `${SITE}/` },
       { property: "og:locale", content: "pt_BR" },
-      { property: "og:image", content: `${SITE}/assets/og-image.webp` },
-      { name: "twitter:image", content: `${SITE}/assets/og-image.webp` },
+      { property: "og:image", content: `${SITE}/assets/og-image-1200x630.webp` },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Portão de correr e social instalado pelo Rei do Ferro" },
+      { name: "twitter:image", content: `${SITE}/assets/og-image-1200x630.webp` },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "keywords",
@@ -57,11 +59,11 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "HomeAndConstructionBusiness",
+          "@type": "LocalBusiness",
           name: "Rei do Ferro",
           description: DESCRIPTION,
           url: SITE + "/",
-          image: `${SITE}/assets/og-image.webp`,
+          image: `${SITE}/assets/og-image-1200x630.webp`,
           logo: `${SITE}/assets/logo.png`,
           telephone: "+55 66 98406-6283",
           address: {
@@ -282,7 +284,13 @@ function Index() {
       <header id="h" className={scrolled ? "on" : undefined}>
         <div className="w">
           <a href="#inicio" className="logo">
-            <img src={logo} alt="Rei do Ferro" style={{ height: 60, width: "auto" }} />
+            <img
+              src={logo}
+              alt="Rei do Ferro"
+              width={283}
+              height={240}
+              style={{ height: 60, width: "auto" }}
+            />
           </a>
           <nav>
             <a href="#inicio">INÍCIO</a>
@@ -330,7 +338,14 @@ function Index() {
       </div>
 
       <section className="hero" id="inicio">
-        <img src={img4} alt="Portão de ferro e madeira, serralheria em Sinop" />
+        <img
+          src={img4}
+          alt="Portão de ferro e madeira, serralheria em Sinop"
+          width={1120}
+          height={1400}
+          loading="eager"
+          fetchPriority="high"
+        />
         <div className="w">
           <span className="k a" style={d(".3s")}>
             SERRALHERIA • SINOP E REGIÃO
@@ -386,7 +401,13 @@ function Index() {
             </p>
           </div>
           <div className="m ab">
-            <img src={correr2} loading="lazy" alt="Portão de correr com recorte decorativo" />
+            <img
+              src={correr2}
+              loading="lazy"
+              alt="Portão de correr com recorte decorativo"
+              width={1400}
+              height={1050}
+            />
           </div>
         </div>
       </section>
@@ -402,7 +423,7 @@ function Index() {
           </div>
           <div className="sg">
             <a href="#portoes" className="cd r">
-              <img src={correr6} loading="lazy" alt="Portão de correr preto" />
+              <img src={correr6} loading="lazy" alt="Portão de correr preto" width={1050} height={1400} />
               <div>
                 <em>01</em>
                 <h3>Portões</h3>
@@ -412,7 +433,13 @@ function Index() {
               </div>
             </a>
             <a href="#portas-de-enrolar" className="cd r" style={d(".1s")}>
-              <img src={enrolar4} loading="lazy" alt="Porta de enrolar em galpão comercial" />
+              <img
+                src={enrolar4}
+                loading="lazy"
+                alt="Porta de enrolar em galpão comercial"
+                width={960}
+                height={1280}
+              />
               <div>
                 <em>02</em>
                 <h3>Portas de enrolar</h3>
@@ -422,7 +449,7 @@ function Index() {
               </div>
             </a>
             <a href="#estruturas-metalicas" className="cd r" style={d(".2s")}>
-              <img src={correr5} loading="lazy" alt="Portão e gradil metálico" />
+              <img src={correr5} loading="lazy" alt="Portão e gradil metálico" width={1400} height={1050} />
               <div>
                 <em>03</em>
                 <h3>Estruturas metálicas</h3>
@@ -431,7 +458,7 @@ function Index() {
               </div>
             </a>
             <a href="#serralheria-em-geral" className="cd r" style={d(".3s")}>
-              <img src={img5} loading="lazy" alt="Fachada com brises metálicos" />
+              <img src={img5} loading="lazy" alt="Fachada com brises metálicos" width={1400} height={1400} />
               <div>
                 <em>04</em>
                 <h3>Serralheria em geral</h3>
@@ -454,7 +481,7 @@ function Index() {
           <div className="gr">
             <div className="gp">
               <div className="m">
-                <img src={correr1} loading="lazy" alt="Portão de correr" />
+                <img src={correr1} loading="lazy" alt="Portão de correr" width={1050} height={1400} />
               </div>
               <h3 className="r">Portão de correr</h3>
               <p className="r">Praticidade no dia a dia, feito sob medida para o seu espaço.</p>
@@ -462,7 +489,7 @@ function Index() {
             </div>
             <div className="gp">
               <div className="m">
-                <img src={basc1} loading="lazy" alt="Portão basculante" />
+                <img src={basc1} loading="lazy" alt="Portão basculante" width={1400} height={1050} />
               </div>
               <h3 className="r">Portão basculante</h3>
               <p className="r">Segurança e acabamento para garagens residenciais e comerciais.</p>
@@ -470,7 +497,13 @@ function Index() {
             </div>
             <div className="gp">
               <div className="m">
-                <img src={bascSocial} loading="lazy" alt="Basculante com social embutido" />
+                <img
+                  src={bascSocial}
+                  loading="lazy"
+                  alt="Basculante com social embutido"
+                  width={1050}
+                  height={1400}
+                />
               </div>
               <h3 className="r">Basculante com social embutido</h3>
               <p className="r">Portão da garagem e acesso social integrados em um só projeto.</p>
@@ -491,7 +524,7 @@ function Index() {
           <div className="gr g2c">
             <div className="gp">
               <div className="m">
-                <img src={enrolar2} loading="lazy" alt="Porta de enrolar manual" />
+                <img src={enrolar2} loading="lazy" alt="Porta de enrolar manual" width={768} height={1024} />
               </div>
               <h3 className="r">Porta de enrolar manual</h3>
               <p className="r">Simples, resistente e econômica.</p>
@@ -499,7 +532,7 @@ function Index() {
             </div>
             <div className="gp">
               <div className="m">
-                <img src={enrolar1} loading="lazy" alt="Porta de enrolar automática" />
+                <img src={enrolar1} loading="lazy" alt="Porta de enrolar automática" width={768} height={1024} />
               </div>
               <h3 className="r">Porta de enrolar automática</h3>
               <p className="r">Com motor, acionada por controle remoto.</p>
@@ -529,7 +562,7 @@ function Index() {
             <QuoteBtn msg="Olá! Gostaria de um orçamento de estrutura metálica." />
           </div>
           <div className="m ab">
-            <img src={img3} loading="lazy" alt="Gradil ornamental em ferro" />
+            <img src={img3} loading="lazy" alt="Gradil ornamental em ferro" width={899} height={505} />
           </div>
         </div>
       </section>
@@ -554,7 +587,7 @@ function Index() {
             <QuoteBtn msg="Olá! Gostaria de um orçamento de serralheria." />
           </div>
           <div className="m ab">
-            <img src={img2} loading="lazy" alt="Guarda-corpo em ferro" />
+            <img src={img2} loading="lazy" alt="Guarda-corpo em ferro" width={446} height={792} />
           </div>
         </div>
       </section>
@@ -566,14 +599,19 @@ function Index() {
           <p className="s r">Conheça alguns dos trabalhos realizados pelo Rei do Ferro.</p>
           <div className="pg">
             {[
-              { src: correr3, alt: "Portão de correr preto em chapa", cat: "PORTÕES", t: "Portão de correr", dl: "0s" },
-              { src: basc2, alt: "Portão basculante preto", cat: "PORTÕES", t: "Basculante", dl: ".1s" },
-              { src: enrolar3, alt: "Porta de enrolar em loja", cat: "PORTAS DE ENROLAR", t: "Porta de enrolar comercial", dl: ".2s" },
-              { src: basc3, alt: "Portão com social", cat: "PORTÕES", t: "Portão com social", dl: ".1s" },
-              { src: img1, alt: "Portão basculante com social", cat: "PORTÕES", t: "Basculante com social", dl: ".2s" },
+              { src: correr3, alt: "Portão de correr preto em chapa", cat: "PORTÕES", t: "Portão de correr", dl: "0s", width: 1050, height: 1400 },
+              { src: basc2, alt: "Portão basculante preto", cat: "PORTÕES", t: "Basculante", dl: ".1s", width: 1050, height: 1400 },
+              { src: enrolar3, alt: "Porta de enrolar em loja", cat: "PORTAS DE ENROLAR", t: "Porta de enrolar comercial", dl: ".2s", width: 768, height: 1024 },
+              { src: basc3, alt: "Portão com social", cat: "PORTÕES", t: "Portão com social", dl: ".1s", width: 1152, height: 864 },
             ].map((p) => (
               <div className="pt r" style={d(p.dl)} key={p.src}>
-                <img src={p.src} loading="lazy" alt={p.alt} />
+                <img
+                  src={p.src}
+                  loading="lazy"
+                  alt={p.alt}
+                  width={p.width}
+                  height={p.height}
+                />
                 <div>
                   <em>{p.cat}</em>
                   <h3>{p.t}</h3>
@@ -656,7 +694,13 @@ function Index() {
       </section>
 
       <section className="cta">
-        <img src={correr4} loading="lazy" alt="Portão de correr e social em residência" />
+        <img
+          src={correr4}
+          loading="lazy"
+          alt="Portão de correr e social em residência"
+          width={1050}
+          height={1400}
+        />
         <div className="w">
           <Lines lines={["Seu projeto", "começa aqui."]} />
           <p className="s r" style={{ margin: "24px auto" }}>
@@ -678,7 +722,14 @@ function Index() {
           <div>
             <div>
               <a href="#inicio" className="logo">
-                <img src={logo} alt="Rei do Ferro" style={{ height: 96, width: "auto" }} />
+                <img
+                  src={logo}
+                  alt="Rei do Ferro"
+                  width={283}
+                  height={240}
+                  loading="lazy"
+                  style={{ height: 96, width: "auto" }}
+                />
               </a>
               <p style={{ maxWidth: 320, marginTop: 14 }}>
                 Soluções em serralheria, portões, portas de enrolar e estruturas metálicas para
