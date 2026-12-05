@@ -301,7 +301,7 @@ function Index() {
             <a href="#depoimentos">AVALIAÇÕES</a>
             <a href="#contato">CONTATO</a>
           </nav>
-          <a href="#contato" className="btn">
+          <a href={wa()} {...ext} className="btn wl">
             Solicitar orçamento
           </a>
           <button
@@ -366,7 +366,7 @@ function Index() {
             em serralheria sob medida para Sinop e toda a região.
           </p>
           <div className="bt a" style={d("1.2s")}>
-            <a className="btn" href="#contato">
+            <a className="btn wl" href={wa()} {...ext}>
               Solicitar orçamento <span>→</span>
             </a>
             <a className="btn o" href="#servicos">
@@ -707,7 +707,7 @@ function Index() {
             Fale com o Rei do Ferro e solicite seu orçamento.
           </p>
           <div className="bt">
-            <a className="btn" href="#contato">
+            <a className="btn wl" href={wa()} {...ext}>
               Solicitar orçamento <span>→</span>
             </a>
             <a className="btn o wl" href={wa()} {...ext}>
